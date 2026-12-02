@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mil y un Detalles | Artesanía Boutique &amp; Decoración Exclusiva</title>
+  <meta name="description" content="Mil y un Detalles: decoración artesanal de autor y detalles exclusivos hechos a mano. Descubre nuestra Colección Navidad 2026 con envíos a Lima y provincias." />
+
+  <!-- Ícono oficial de pestaña y acceso directo en celular -->
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg" />
+  <link rel="apple-touch-icon" href="img/logo.jpg" />
+
+  <!-- Vista previa al compartir por WhatsApp y redes -->
+  <meta property="og:title" content="Mil y un Detalles — Colección Navidad Exclusiva 2026" />
+  <meta property="og:description" content="Adornos de puerta artesanales de lujo y detalles hechos a mano. Explora nuestro bouquet interactivo y descubre qué diseño resalta tu puerta." />
+  <meta property="og:image" content="img/portada-og.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías editoriales boutique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Evita parpadeo de la intro si ya se mostró en esta sesión -->
+  <script>
+    try {
+      if (sessionStorage.getItem("myd_intro_seen") === "1") {
+        document.documentElement.classList.add("intro-seen");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       CORTINILLA DE BIENVENIDA CINEMATOGRÁFICA (Propuesta A)
+  ========================================================== -->
+  <div class="intro-reveal" id="introReveal" role="dialog" aria-label="Presentación animada Mil y un Detalles">
+    <div class="intro-stage">
+      <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto" poster="img/logo.jpg">
+        <source src="media/logo-animado.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <button type="button" class="intro-skip" id="introSkipBtn" aria-label="Saltar animación de bienvenida">
+      Saltar intro →
+    </button>
+  </div>
+
+  <!-- Partículas doradas suaves -->
+  <canvas id="goldDust" aria-hidden="true"></canvas>
+
+  <!-- BARRA SUPERIOR FLOTANTE (Aparece al desplazarse debajo del Bouquet) -->
+  <header class="sticky-nav" id="stickyNav">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand-mini">
+        <span class="logo-seal logo-seal-nav">
+          <img src="img/logo.jpg" alt="Logo Mil y un Detalles" />
+        </span>
+        <span>Mil y un <strong>Detalles</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#inicio">Bouquet</a>
+        <a href="#quienes-somos">Nosotros</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#asesor-puerta">Asesor</a>
+        <a href="#consultas">Hacer Pedido</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#consultas" class="btn-nav-cta">Reservar</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. PANTALLA PRINCIPAL: BOUQUET INTERACTIVO DE MARCA
+    ========================================================== -->
+    <section class="bouquet-hero" id="inicio" aria-label="Presentación principal Mil y un Detalles">
+      <!-- Video ambiental de Google Flow -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline poster="img/portada-og.jpg">
+          <source src="media/bouquet-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container bouquet-layout">
+        <!-- Encabezado sutil de bienvenida -->
+        <div class="bouquet-topbar">
+          <span class="season-pill">✦ En Vitrina: Colección Navidad Exclusiva 2026</span>
+          <!-- Redes estándar en cabecera -->
+          <div class="social-strip" aria-label="Redes sociales de Mil y un Detalles">
+            <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://tiktok.com/@TU_USUARIO" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+            <a href="mailto:milyundetalles112@gmail.com" class="social-icon" aria-label="Correo electrónico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a href="https://wa.me/51956778238?text=Hola%20Ver%C3%B3nica%2C%20visito%20la%20web%20de%20Mil%20y%20un%20Detalles%20y%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a10 10 0 0 0-8.65 15.01L2 22l5.15-1.35A10 10 0 1 0 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.43z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ESCENARIO FLORAL / BOUQUET RADIAL -->
+        <div class="bouquet-ecosystem">
+          <!-- Halo y anillos botánicos dorados -->
+          <div class="bouquet-aura" aria-hidden="true"></div>
+          <div class="bouquet-ring ring-outer" aria-hidden="true"></div>
+          <div class="bouquet-ring ring-inner" aria-hidden="true"></div>
+
+          <!-- PÉTALOS SUPERIORES: PRODUCTOS DESTACADOS (Crece automáticamente desde Admin) -->
+          <div class="bouquet-petals-stage" id="bouquetStage" aria-label="Productos destacados en abanico floral">
+            <!-- JS inyecta aquí los pétalos de producto -->
+          </div>
+
+          <!-- CORAZÓN DEL BOUQUET: MEDALLÓN CENTRAL CON SELLO DEL LOGO -->
+          <div class="bouquet-core">
+            <div class="logo-seal logo-seal-core">
+              <img src="img/logo.jpg" alt="Emblema Mil y un Detalles" />
+            </div>
+            <h1 class="brand-title">Mil y un <em>Detalles</em></h1>
+            <p class="brand-motto">Artesanía de autor que transforma cada espacio en memoria</p>
+            <!-- Selector rápido del pétalo activo -->
+            <div class="bouquet-dots" id="bouquetDots" role="tablist" aria-label="Elegir diseño destacado"></div>
+          </div>
+
+          <!-- PÉTALOS DE NAVEGACIÓN ORGÁNICA (Alineados al centro: Nosotros → Catálogo → Hacer Pedido → Contacto) -->
+          <nav class="bouquet-nav-petals" aria-label="Accesos principales del bouquet">
+            <a href="#quienes-somos" class="nav-petal petal-pos-1">
+              <span class="petal-num">01</span>
+              <span class="petal-label">Nosotros</span>
+              <span class="petal-sub">Esencia</span>
+            </a>
+            <a href="#catalogo" class="nav-petal petal-pos-2">
+              <span class="petal-num">02</span>
+              <span class="petal-label">Catálogo</span>
+              <span class="petal-sub">Colecciones</span>
+            </a>
+            <a href="#consultas" class="nav-petal petal-pos-3 is-highlight">
+              <span class="petal-num">03</span>
+              <span class="petal-label">Hacer Pedido</span>
+              <span class="petal-sub">Reserva hoy</span>
+            </a>
+            <a href="#contacto" class="nav-petal petal-pos-4">
+              <span class="petal-num">04</span>
+              <span class="petal-label">Contacto</span>
+              <span class="petal-sub">WhatsApp y Redes</span>
+            </a>
+          </nav>
+        </div>
+
+        <a href="#catalogo" class="scroll-cue" aria-label="Desplazarse al catálogo">
+          <span>Descubrir la colección</span>
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. CATÁLOGO ESCALABLE (Alimentado por Supabase + Respaldo)
+    ========================================================== -->
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Vitrina Artesanal</p>
+          <h2>Nuestro Catálogo Exclusivo</h2>
+          <p class="section-sub">
+            Alterna entre vista de <strong>Detalle</strong> y <strong>En Puerta</strong> en cada pieza, amplía las fotografías o reserva directamente tu modelo favorito.
+          </p>
+        </div>
+
+        <!-- Filtros dinámicos de categoría -->
+        <div class="category-filters" id="categoryFilters" role="tablist" aria-label="Filtrar catálogo por campaña">
+          <button class="filter-chip is-active" data-category="Todos" role="tab" aria-selected="true">Todos</button>
+        </div>
+
+        <!-- Grilla de productos -->
+        <div class="catalog-grid" id="catalogGrid">
+          <div class="catalog-loading">Cargando colección artesanal...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. QUIÉNES SOMOS + SELLO ARTESANAL
+    ========================================================== -->
+    <section class="section about-section" id="quienes-somos">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media">
+            <div class="about-frame">
+              <video class="about-video" autoplay muted loop playsinline poster="img/mod01-puerta.jpg">
+                <source src="media/flores-doradas.mp4" type="video/mp4" />
+              </video>
+              <div class="about-badge">
+                <strong>Hecho a Mano</strong>
+                <span>Ediciones Limitadas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="eyebrow">Nuestra Historia</p>
+            <h2>El valor de lo hecho a mano, <em>detalle por detalle</em></h2>
+            <p>
+              En <strong>Mil y un Detalles</strong> creemos que los espacios y celebraciones memorables nacen de piezas con alma. No trabajamos en serie: cada creación nace de una selección cuidadosa de terciopelos, mallas metálicas, follaje escarchado y composición equilibrada.
+            </p>
+            <p>
+              Inauguramos nuestra vitrina digital con la <strong>Colección Navidad Exclusiva 2026</strong>, diseñada para vestir tu entrada con distinción por fuera y por dentro, y continuaremos sorprendiéndote temporada tras temporada con nuevas líneas decorativas y regalos de autor.
+            </p>
+
+            <div class="pillars-list">
+              <div class="pillar">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h3>Diseño de Autor</h3>
+                  <p>Combinaciones exclusivas que aportan volumen, brillo sutil y elegancia duradera.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h3>Acabado Doble Vista</h3>
+                  <p>Pensados para lucir impecables al recibir a tus visitas y desde el interior de tu hogar.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h3>Empaque Boutique Protector</h3>
+                  <p>Presentación cuidada y segura, lista para regalar o viajar protegida a Lima y provincias.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3.5. ASESOR INTERACTIVO DE COLOR DE PUERTA
+    ========================================================== -->
+    <section class="section advisor-section" id="asesor-puerta">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Asesor de Estilo Interactivo</p>
+          <h2>¿Qué adorno hará <em>brillar</em> tu puerta?</h2>
+          <p class="section-sub">
+            Selecciona el tono más parecido a tu puerta y descubre al instante qué paleta de colores la resalta, qué modelo de nuestra colección encaja mejor y cómo complementarla.
+          </p>
+        </div>
+
+        <!-- Selector visual de rangos de color de puerta -->
+        <div class="door-swatches" id="doorSwatches" role="tablist" aria-label="Seleccionar rango de color de puerta">
+          <!-- Renderizado interactivo por app.js -->
+        </div>
+
+        <!-- Tarjeta dinámica de recomendación -->
+        <div class="advisor-stage" id="advisorStage" aria-live="polite">
+          <!-- Renderizado interactivo por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. COMPARATIVA RÁPIDA DE MODELOS (Sincronizada con Supabase)
+    ========================================================== -->
+    <section class="section compare-section" id="comparativa">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Guía de Elección</p>
+          <h2>Encuentra el Estilo Ideal para tu Entrada</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Modelo</th>
+                <th>Paleta Principal</th>
+                <th>Protagonista</th>
+                <th>Ideal para / Uso</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody">
+              <tr>
+                <td><strong>MOD-01</strong></td>
+                <td>Elegancia Dorada y Verde</td>
+                <td>Dorado y Verde Esmeralda</td>
+                <td>Nochebuena dorada</td>
+                <td>Blancas, madera clara o modernas</td>
+              </tr>
+              <tr>
+                <td><strong>MOD-02</strong></td>
+                <td>Tradición Escocesa con Papá Noel</td>
+                <td>Rojo Tartán y Dorado</td>
+                <td>Papá Noel y campanas</td>
+                <td>Blancas, nogal o madera cálida</td>
+              </tr>
+              <tr>
+                <td><strong>MOD-03</strong></td>
+                <td>Terciopelo Rojo Clásico con Reno</td>
+                <td>Terciopelo Rojo y Oro</td>
+                <td>Reno y cascada dorada</td>
+                <td>Hierro forjado, oscuras o vidrio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. REGISTRO DE CONSULTAS Y PEDIDOS (Conectado a Supabase)
+    ========================================================== -->
+    <section class="section inquiry-section" id="consultas">
+      <div class="container">
+        <div class="inquiry-card">
+          <div class="inquiry-info">
+            <p class="eyebrow">Atención Personalizada</p>
+            <h2>Registra tu Consulta o Reserva</h2>
+            <p>
+              Déjanos tus datos y el modelo que te cautivó. Tu solicitud quedará registrada de inmediato y <strong>Verónica Michue</strong> se comunicará contigo para confirmar stock, personalización y entrega.
+            </p>
+
+            <ul class="inquiry-highlights">
+              <li>✦ Respuesta rápida por WhatsApp, correo o llamada.</li>
+              <li>✦ Coordinación de entregas en Lima y envíos a provincias.</li>
+              <li>✦ Pedidos especiales y regalos corporativos o familiares.</li>
+            </ul>
+
+            <a href="https://wa.me/51956778238?text=Hola%20Ver%C3%B3nica%2C%20deseo%20hacer%20una%20consulta%20sobre%20Mil%20y%20un%20Detalles." target="_blank" rel="noopener" class="btn btn-outline-gold">
+              ¿Prefieres chat directo? Ir a WhatsApp
+            </a>
+          </div>
+
+          <!-- FORMULARIO CON TODOS LOS CAMPOS -->
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre_cliente">Nombre y Apellido *</label>
+                <input type="text" id="nombre_cliente" name="nombre_cliente" placeholder="Ej. Carla Mendoza" required />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Celular / WhatsApp *</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 999 888 777" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" />
+              </div>
+              <div class="form-group">
+                <label for="ciudad">Distrito / Ciudad *</label>
+                <input type="text" id="ciudad" name="ciudad" placeholder="Ej. Miraflores, Lima / Trujillo" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="codigo_producto">Modelo de Interés *</label>
+                <select id="codigo_producto" name="codigo_producto" required>
+                  <option value="">Selecciona un modelo...</option>
+                  <option value="Pedido Personalizado">Pedido personalizado / Varios modelos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cantidad">Cantidad *</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" max="50" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Mensaje, fecha deseada o detalles de entrega</label>
+              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos si es para regalo, fecha estimada de entrega o cualquier consulta adicional..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full" id="submitInquiryBtn">
+              Enviar Consulta y Reservar
+            </button>
+            <p class="form-feedback" id="inquiryFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACTO Y REDES SOCIALES ESTÁNDAR (Con correo oficial)
+    ========================================================== -->
+    <section class="section contact-section" id="contacto">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-label">Atención Directa</span>
+            <h3>Verónica Michue</h3>
+            <p>Asesoría personalizada para cada pedido de temporada y diseños a medida.</p>
+            <div class="contact-direct-links">
+              <a href="tel:+51956778238" class="contact-value">+51 956 778 238</a>
+              <a href="mailto:milyundetalles112@gmail.com" class="contact-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>milyundetalles112@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">Cobertura y Horarios</span>
+            <h3>Lima y Envíos Nacionales</h3>
+            <p>Lunes a Sábado: 9:00 a. m. – 8:00 p. m.<br />Empaque protector para envíos a provincia y entregas coordinadas.</p>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">Síguenos en Redes</span>
+            <h3>Comunidad Mil y un Detalles</h3>
+            <p>Descubre nuevos lanzamientos, procesos artesanales y próximas campañas.</p>
+            <div class="social-buttons">
+              <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" class="social-pill" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a href="https://tiktok.com/@TU_USUARIO" target="_blank" rel="noopener" class="social-pill" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>TikTok</span>
+              </a>
+              <a href="mailto:milyundetalles112@gmail.com" class="social-pill" aria-label="Correo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Correo</span>
+              </a>
+              <a href="https://wa.me/51956778238?text=Hola%20Ver%C3%B3nica%2C%20quiero%20informaci%C3%B3n%20sobre%20Mil%20y%20un%20Detalles." target="_blank" rel="noopener" class="social-pill is-wa" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a10 10 0 0 0-8.65 15.01L2 22l5.15-1.35A10 10 0 1 0 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.43z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA CON SELLO DE MARCA Y ACCESO ADMIN -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-seal logo-seal-footer">
+          <img src="img/logo.jpg" alt="Mil y un Detalles" />
+        </span>
+        <span><strong>Mil y un Detalles</strong> · Artesanía Boutique Exclusiva</span>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Mil y un Detalles · <a href="mailto:milyundetalles112@gmail.com">milyundetalles112@gmail.com</a></span>
+        <button class="admin-trigger" id="openAdminBtn" title="Acceso privado administrador" aria-label="Acceso privado administrador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/51956778238?text=Hola%20Ver%C3%B3nica%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Mil%20y%20un%20Detalles%20y%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chatear por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12.03 2a10 10 0 0 0-8.65 15.01L2 22l5.15-1.35A10 10 0 1 0 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.42-.07.66.5.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.43z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- LIGHTBOX PARA AMPLIAR FOTOS -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de producto">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">×</button>
+    <img src="" alt="Vista ampliada" id="lightboxImg" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <!-- =========================================================
+       PANEL PRIVADO DE ADMINISTRACIÓN (Solo accesible con login)
+  ========================================================== -->
+  <div class="admin-modal" id="adminModal" aria-hidden="true" role="dialog" aria-label="Panel privado de administración">
+    <div class="admin-shell">
+      <div class="admin-header">
+        <div class="admin-brand-head">
+          <span class="logo-seal logo-seal-admin">
+            <img src="img/logo.jpg" alt="Mil y un Detalles" />
+          </span>
+          <div>
+            <span class="eyebrow">Acceso Privado</span>
+            <h2>Panel Mil y un Detalles</h2>
+          </div>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn-ghost hidden" id="adminLogoutBtn">Cerrar sesión</button>
+          <button class="admin-close" id="closeAdminBtn" aria-label="Cerrar panel">×</button>
+        </div>
+      </div>
+
+      <!-- VISTA 1: INICIO DE SESIÓN -->
+      <div class="admin-login-view" id="adminLoginView">
+        <p class="admin-intro">Ingresa con tu cuenta de administrador de Supabase para gestionar pedidos de clientes y actualizar tu catálogo, Bouquet y tabla comparativa al instante.</p>
+        <form id="adminLoginForm" class="admin-form-narrow">
+          <div class="form-group">
+            <label for="adminEmail">Correo Administrador</label>
+            <input type="email" id="adminEmail" required placeholder="milyundetalles112@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Contraseña</label>
+            <input type="password" id="adminPassword" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">Ingresar al Panel</button>
+          <p class="form-feedback" id="adminLoginFeedback"></p>
+        </form>
+      </div>
+
+      <!-- VISTA 2: DASHBOARD PRIVADO -->
+      <div class="admin-dashboard hidden" id="adminDashboard">
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab is-active" data-tab="consultas" role="tab">Consultas y Pedidos (<span id="countConsultas">0</span>)</button>
+          <button class="admin-tab" data-tab="productos" role="tab">Catálogo y Productos (<span id="countProductos">0</span>)</button>
+        </div>
+
+        <!-- PESTAÑA A: CONSULTAS DE VISITANTES -->
+        <div class="admin-panel is-active" id="tab-consultas">
+          <div class="admin-toolbar">
+            <select id="filterEstadoConsulta">
+              <option value="Todos">Todos los estados</option>
+              <option value="Nuevo">Nuevos</option>
+              <option value="Contactado">Contactados</option>
+              <option value="Confirmado">Confirmados</option>
+              <option value="Entregado">Entregados</option>
+              <option value="Cancelado">Cancelados</option>
+            </select>
+            <button class="btn-ghost" id="refreshConsultasBtn">↻ Actualizar lista</button>
+          </div>
+          <div class="admin-list" id="adminConsultasList"></div>
+        </div>
+
+        <!-- PESTAÑA B: CREAR, EDITAR Y GESTIONAR PRODUCTOS -->
+        <div class="admin-panel" id="tab-productos">
+          <form id="newProductForm" class="admin-product-form">
+            <div class="admin-form-head">
+              <h3 id="productFormTitle">Agregar Nuevo Producto al Catálogo</h3>
+              <button type="button" class="btn-ghost hidden" id="cancelEditProductBtn">Cancelar edición</button>
+            </div>
+            <p class="admin-help-note">
+              Las fotos que subas se optimizan y auto-ajustan automáticamente en proporción vertical (3:4) antes de guardarse en Supabase, actualizando al instante el Catálogo, el Bouquet superior, la Comparativa y el formulario de pedidos.
+            </p>
+
+            <!-- Campos ocultos para modo edición -->
+            <input type="hidden" id="prodEditId" value="" />
+            <input type="hidden" id="prodImgDetalleCurrent" value="" />
+            <input type="hidden" id="prodImgAmbienteCurrent" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodCodigo">Código único *</label>
+                <input type="text" id="prodCodigo" required placeholder="Ej. MOD-04" />
+              </div>
+              <div class="form-group">
+                <label for="prodNombre">Nombre del producto *</label>
+                <input type="text" id="prodNombre" required placeholder="Ej. Corona Imperial Dorada" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodCategoria">Campaña / Categoría *</label>
+                <input type="text" id="prodCategoria" required value="Navidad 2026" placeholder="Ej. Navidad 2026, Día de la Madre, Día del Padre..." />
+              </div>
+              <div class="form-group">
+                <label for="prodEtiqueta">Etiqueta destacada</label>
+                <input type="text" id="prodEtiqueta" placeholder="Ej. Edición Limitada / Doble Vista" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodPrecio">Precio en S/ (opcional)</label>
+                <input type="number" id="prodPrecio" step="0.01" placeholder="Dejar vacío para 'Consultar'" />
+              </div>
+              <div class="form-group">
+                <label for="prodOrden">Orden de aparición</label>
+                <input type="number" id="prodOrden" value="4" min="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prodSubtitulo">Descripción corta</label>
+              <input type="text" id="prodSubtitulo" placeholder="Frase elegante que describe la pieza..." />
+            </div>
+
+            <div class="form-group">
+              <label for="prodSpecs">Especificaciones (una por cada línea)</label>
+              <textarea id="prodSpecs" rows="3" placeholder="Base de terciopelo premium&#10;Lazo artesanal con destellos dorados&#10;Incluye empaque boutique"></textarea>
+            </div>
+
+            <!-- Campos de Tabla Comparativa -->
+            <div class="form-row admin-row-3">
+              <div class="form-group">
+                <label for="prodPaleta">Paleta Principal (Comparativa)</label>
+                <input type="text" id="prodPaleta" placeholder="Ej. Dorado y Verde Esmeralda" />
+              </div>
+              <div class="form-group">
+                <label for="prodProtagonista">Elemento Protagonista</label>
+                <input type="text" id="prodProtagonista" placeholder="Ej. Nochebuena dorada / Lazo" />
+              </div>
+              <div class="form-group">
+                <label for="prodIdealPuertas">Ideal para / Uso sugerido</label>
+                <input type="text" id="prodIdealPuertas" placeholder="Ej. Puertas blancas o regalo especial" />
+              </div>
+            </div>
+
+            <!-- Carga de fotos con vista previa y auto-ajuste -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodImgDetalleFile">Foto Principal / Detalle * (al editar, opcional)</label>
+                <input type="file" id="prodImgDetalleFile" accept="image/*" />
+                <div class="admin-img-preview hidden" id="prodImgDetallePreview">
+                  <img src="" alt="Vista previa detalle" />
+                  <span>Vista principal actual / seleccionada</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prodImgAmbienteFile">Foto En Puerta / Ambiente (opcional)</label>
+                <input type="file" id="prodImgAmbienteFile" accept="image/*" />
+                <div class="admin-img-preview hidden" id="prodImgAmbientePreview">
+                  <img src="" alt="Vista previa ambiente" />
+                  <span>Vista ambiente actual / seleccionada</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-checks">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="prodDestacado" checked />
+                <span>Mostrar también en el Bouquet superior de portada</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="prodActivo" checked />
+                <span>Visible en la página pública</span>
+              </label>
+            </div>
+
+            <div class="admin-submit-row">
+              <button type="submit" class="btn btn-gold" id="saveProductBtn">Publicar Producto en la Web</button>
+            </div>
+            <p class="form-feedback" id="productFeedback"></p>
+          </form>
+
+          <hr class="admin-divider" />
+          <h3>Productos Publicados (Editar, Destacar en Bouquet o Eliminar)</h3>
+          <div class="admin-list" id="adminProductsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase JS v2 + Módulos de la aplicación -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
