@@ -682,7 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ------------------------------------------------------------------------
+    /* ------------------------------------------------------------------------
      8. ASESOR INTERACTIVO DE COLOR DE PUERTA
   ------------------------------------------------------------------------ */
   const DOOR_PROFILES = [
@@ -695,6 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-01",
       altModel: "MOD-02 (si buscas un aire más familiar y colorido)",
       preferView: "ambiente",
+      advisorImage: null,
       palette: [
         { label: "Oro Champán", hex: "#dfb843" },
         { label: "Verde Esmeralda", hex: "#0f422f" },
@@ -726,6 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-02",
       altModel: "MOD-03 (para un acabado más sobrio en terciopelo)",
       preferView: "detalle",
+      advisorImage: "img/asesor-madera-clara.jpg",
       palette: [
         { label: "Rojo Navidad", hex: "#b81d24" },
         { label: "Tartán Escocés", hex: "#1b4d32" },
@@ -757,6 +759,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-01",
       altModel: "MOD-03 (si deseas un aire clásico con terciopelo rojo)",
       preferView: "detalle",
+      advisorImage: "img/asesor-madera-oscura.jpg",
       palette: [
         { label: "Dorado Escarchado", hex: "#f0cc64" },
         { label: "Champán Claro", hex: "#f7e5b4" },
@@ -788,6 +791,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-03",
       altModel: "MOD-01 (para un contraste arquitectónico solo en negro y oro)",
       preferView: "ambiente",
+      advisorImage: null,
       palette: [
         { label: "Terciopelo Rojo", hex: "#9b111e" },
         { label: "Follaje Oro", hex: "#d9b043" },
@@ -819,6 +823,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-02",
       altModel: "MOD-01 (si prefieres mantener una línea minimalista en oro y verde)",
       preferView: "ambiente",
+      advisorImage: "img/asesor-gris-acero.jpg",
       palette: [
         { label: "Rojo Brillante", hex: "#c62828" },
         { label: "Verde Tartán", hex: "#1d5236" },
@@ -850,6 +855,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modelCode: "MOD-03",
       altModel: "MOD-01 (para una armonía tono sobre tono ultra suave)",
       preferView: "detalle",
+      advisorImage: "img/asesor-beige-tierra.jpg",
       palette: [
         { label: "Rojo Terciopelo", hex: "#a41623" },
         { label: "Oro Antiguo", hex: "#c99e38" },
@@ -915,10 +921,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!product) return;
 
-    const previewImg =
+    const fallbackImg =
       door.preferView === "ambiente" && product.imagen_ambiente
         ? product.imagen_ambiente
         : product.imagen_detalle;
+
+    const previewImg = door.advisorImage || fallbackImg;
 
     const productFullLabel = `${product.codigo} - ${product.nombre}`;
     const waText = `Hola ${BRAND.contactName}, usé el Asesor de Puertas de ${BRAND.name} para mi puerta tono ${door.name} y me encantó la recomendación del modelo ${product.codigo} (${product.nombre}). ¿Me ayudas con la reserva?`;
@@ -929,7 +937,12 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="advisor-door-frame" style="background: ${door.frameBg};">
             <div class="advisor-photo-wrap">
               <span class="advisor-match-badge">Match Ideal • ${escapeHtml(product.codigo)}</span>
-              <img src="${escapeHtml(previewImg)}" alt="${escapeHtml(productFullLabel)} recomendado para puerta ${escapeHtml(door.name)}" />
+              <img
+                src="${escapeHtml(previewImg)}"
+                data-fallback="${escapeHtml(fallbackImg)}"
+                class="js-advisor-img"
+                alt="${escapeHtml(productFullLabel)} recomendado para puerta ${escapeHtml(door.name)}"
+              />
             </div>
           </div>
           <p class="advisor-alt-note">
@@ -998,6 +1011,19 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    // Si aún no existe la foto dedicada del asesor, usa la foto del catálogo automáticamente
+    const advisorImgEl = advisorStage.querySelector(".js-advisor-img");
+    advisorImgEl?.addEventListener(
+      "error",
+      () => {
+        const fb = advisorImgEl.dataset.fallback;
+        if (fb && advisorImgEl.getAttribute("src") !== fb) {
+          advisorImgEl.src = fb;
+        }
+      },
+      { once: true }
+    );
+
     // Reinicia suavemente la transición al elegir otro color de puerta
     advisorStage.style.animation = "none";
     void advisorStage.offsetWidth;
@@ -1028,3 +1054,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initDoorAdvisor();
   loadProducts();
 });
+
